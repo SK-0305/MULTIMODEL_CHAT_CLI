@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="684" viewBox="0 0 920 684" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif">
+  <defs>
+    <!-- Subtle dot grid background -->
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1e293b"/>
+    </pattern>
+
+    <!-- Soft drop shadow for cards -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+
+    <!-- Arrowhead markers -->
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="920" height="684" rx="16" fill="#0f172a"/>
+  <rect x="0" y="0" width="920" height="684" rx="16" fill="url(#dots)"/>
+  <rect x="0.75" y="0.75" width="918.5" height="682.5" rx="15.5" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="44" y="38" fill="#f8fafc" font-size="18" font-weight="700" letter-spacing="0.2">Multi-Model Chat CLI — Execution Flow</text>
+  <text x="44" y="57" fill="#94a3b8" font-size="11.5">Two engines, one shared conversation history  •  Auto-saved to sample.json on exit</text>
+
+  <!-- Legend pills -->
+  <g transform="translate(610, 24)">
+    <rect x="0" y="0" width="76" height="24" rx="12" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+    <circle cx="13" cy="12" r="4" fill="#22c55e"/>
+    <text x="23" y="16" fill="#bbf7d0" font-size="10.5" font-weight="600">Local</text>
+
+    <rect x="86" y="0" width="84" height="24" rx="12" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+    <circle cx="99" cy="12" r="4" fill="#a855f7"/>
+    <text x="109" y="16" fill="#e9d5ff" font-size="10.5" font-weight="600">Hosted</text>
+
+    <rect x="180" y="0" width="86" height="24" rx="12" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <circle cx="193" cy="12" r="4" fill="#f59e0b"/>
+    <text x="203" y="16" fill="#fde68a" font-size="10.5" font-weight="600">Exit/Save</text>
+  </g>
+
+  <line x1="44" y1="72" x2="876" y2="72" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Connectors (drawn behind nodes) -->
+  <!-- A -> B -->
+  <line x1="390" y1="146" x2="390" y2="178" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- B -> G (Exit branch) -->
+  <line x1="550" y1="211" x2="638" y2="211" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- G -> H -->
+  <line x1="758" y1="242" x2="758" y2="276" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- B -> C -->
+  <line x1="390" y1="242" x2="390" y2="276" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- C -> D -->
+  <line x1="390" y1="336" x2="390" y2="364" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- D -> E1 (Local) -->
+  <path d="M 390 422 L 390 442 Q 390 448 384 448 L 226 448 Q 220 448 220 454 L 220 472" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- D -> E2 (Hosted) -->
+  <path d="M 390 422 L 390 442 Q 390 448 396 448 L 554 448 Q 560 448 560 454 L 560 472" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrow-purple)"/>
+
+  <!-- E1 -> F -->
+  <path d="M 220 544 L 220 558 Q 220 564 226 564 L 384 564 Q 390 564 390 570 L 390 586" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- E2 -> F -->
+  <path d="M 560 544 L 560 558 Q 560 564 554 564 L 396 564 Q 390 564 390 570 L 390 586" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Loop back F -> B -->
+  <path d="M 190 619 L 66 619 Q 54 619 54 607 L 54 223 Q 54 211 66 211 L 228 211" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-blue)"/>
+
+  <!-- Edge Labels -->
+  <!-- /exit pill -->
+  <rect x="569" y="199" width="48" height="22" rx="11" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+  <text x="593" y="214" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="600">/exit</text>
+
+  <!-- 1 or 2 pill -->
+  <rect x="364" y="248" width="52" height="21" rx="10.5" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="390" y="262" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="600">1 or 2</text>
+
+  <!-- Branch 1 pill -->
+  <rect x="274" y="437" width="66" height="22" rx="11" fill="#052e16" stroke="#22c55e" stroke-width="1"/>
+  <text x="307" y="452" text-anchor="middle" fill="#bbf7d0" font-size="10.5" font-weight="600">1 • Local</text>
+
+  <!-- Branch 2 pill -->
+  <rect x="440" y="437" width="76" height="22" rx="11" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+  <text x="478" y="452" text-anchor="middle" fill="#e9d5ff" font-size="10.5" font-weight="600">2 • Hosted</text>
+
+  <!-- Next turn pill (rotated on left margin) -->
+  <g transform="translate(54, 415) rotate(-90)">
+    <rect x="-54" y="-12" width="108" height="24" rx="12" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-weight="600">Next Turn  ↺</text>
+  </g>
+
+  <!-- Nodes -->
+  <!-- A: Start -->
+  <g filter="url(#shadow)">
+    <rect x="230" y="88" width="320" height="58" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="230" y="88" width="6" height="58" rx="3" fill="#38bdf8"/>
+    <text x="392" y="113" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Start app.py</text>
+    <text x="392" y="132" text-anchor="middle" fill="#94a3b8" font-size="11.5">Load .env &amp; initialize shared state</text>
+  </g>
+
+  <!-- B: Model Picker -->
+  <g filter="url(#shadow)">
+    <rect x="230" y="180" width="320" height="62" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="230" y="180" width="6" height="62" rx="3" fill="#60a5fa"/>
+    <text x="392" y="206" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">change_model()</text>
+    <text x="392" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Pick  1: Qwen2.5-0.5B  or  2: GPT-OSS-20B</text>
+  </g>
+
+  <!-- G: Save JSON -->
+  <g filter="url(#shadow)">
+    <rect x="640" y="180" width="236" height="62" rx="10" fill="#271c19" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="640" y="180" width="6" height="62" rx="3" fill="#f59e0b"/>
+    <text x="760" y="206" text-anchor="middle" fill="#fef3c7" font-size="13.5" font-weight="700">Save sample.json</text>
+    <text x="760" y="226" text-anchor="middle" fill="#fcd34d" font-size="11">Session ID, tokens, cost &amp; history</text>
+  </g>
+
+  <!-- H: End -->
+  <g filter="url(#shadow)">
+    <rect x="692" y="278" width="132" height="36" rx="18" fill="#3f1d24" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="758" y="301" text-anchor="middle" fill="#fecdd3" font-size="12" font-weight="700">End Session</text>
+  </g>
+
+  <!-- C: User Prompt -->
+  <g filter="url(#shadow)">
+    <rect x="230" y="278" width="320" height="58" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="230" y="278" width="6" height="58" rx="3" fill="#94a3b8"/>
+    <text x="392" y="303" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Read User Prompt</text>
+    <text x="392" y="322" text-anchor="middle" fill="#94a3b8" font-size="11.5">empty → skip   •   /exit or Ctrl+C → save</text>
+  </g>
+
+  <!-- D: Shared Messages -->
+  <g filter="url(#shadow)">
+    <rect x="230" y="366" width="320" height="56" rx="10" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="230" y="366" width="6" height="56" rx="3" fill="#38bdf8"/>
+    <text x="392" y="390" text-anchor="middle" fill="#e0f2fe" font-size="13.5" font-weight="700">Append to Shared messages[]</text>
+    <text x="392" y="409" text-anchor="middle" fill="#93c5fd" font-size="11">Full context carries across model switches</text>
+  </g>
+
+  <!-- E1: Local Model -->
+  <g filter="url(#shadow)">
+    <rect x="100" y="474" width="240" height="70" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="100" y="474" width="6" height="70" rx="3" fill="#22c55e"/>
+    <text x="222" y="499" text-anchor="middle" fill="#dcfce7" font-size="13.5" font-weight="700">local_model()</text>
+    <text x="222" y="518" text-anchor="middle" fill="#86efac" font-size="11.5">Ollama  •  qwen2.5:0.5b</text>
+    <text x="222" y="535" text-anchor="middle" fill="#4ade80" font-size="10.5">$0.00  •  Offline &amp; Fast</text>
+  </g>
+
+  <!-- E2: Hosted Model -->
+  <g filter="url(#shadow)">
+    <rect x="440" y="474" width="240" height="70" rx="10" fill="#2e1065" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="440" y="474" width="6" height="70" rx="3" fill="#a855f7"/>
+    <text x="562" y="499" text-anchor="middle" fill="#f3e8ff" font-size="13.5" font-weight="700">hosted_model()</text>
+    <text x="562" y="518" text-anchor="middle" fill="#d8b4fe" font-size="11.5">Groq  •  openai/gpt-oss-20b</text>
+    <text x="562" y="535" text-anchor="middle" fill="#c084fc" font-size="10.5">$0.017 in / $0.085 out per 1M</text>
+  </g>
+
+  <!-- F: Account & Log -->
+  <g filter="url(#shadow)">
+    <rect x="190" y="588" width="400" height="62" rx="10" fill="#1e293b" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="190" y="588" width="6" height="62" rx="3" fill="#14b8a6"/>
+    <text x="392" y="614" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Print Reply  •  Update Tokens &amp; Cost</text>
+    <text x="392" y="634" text-anchor="middle" fill="#99f6e4" font-size="11.5">Append assistant message &amp; record turn per model</text>
+  </g>
+</svg>
